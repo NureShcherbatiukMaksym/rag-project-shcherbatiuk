@@ -1,0 +1,27 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local data & vector stores (large artifacts >100 MB excluded from Git)
+chroma_db/
+data/raw/*.json
+data/raw/*.csv
+data/raw/*.xml
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Logs & temporary files
+*.log
+.env
+tmp/

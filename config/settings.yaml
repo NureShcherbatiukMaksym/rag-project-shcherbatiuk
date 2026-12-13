@@ -1,0 +1,57 @@
+# Конфігурація RAG-системи SoilScout Agronomic Assistant
+project:
+  name: "SoilScout Agronomic RAG Engine"
+  version: "0.1.0"
+  language: "uk"
+
+corpus:
+  sources:
+    - name: "Ukrainian Wikipedia (Agriculture, Soil Science, Crops, Fertilizers)"
+      license: "CC BY-SA 4.0"
+      target_docs: 900
+    - name: "SoilScout Structured Agronomic Dossiers (derived from Kaggle/Mendeley open datasets)"
+      license: "CC BY 4.0"
+      target_docs: 108
+  raw_dir: "data/raw"
+  processed_chunks_path: "data/processed/chunks.jsonl"
+
+cleaning:
+  encoding: "utf-8"
+  unicode_normalization: "NFKC"
+  strip_html: true
+  min_doc_chars: 100
+
+chunking:
+  strategy: "fixed_word_window"
+  chunk_size_words: 300        # ~250-400 токенів (у межах 200-500 за вимогами ЛР №2)
+  overlap_ratio: 0.15          # 15% перекриття сусідніх чанків (у межах 10-20%)
+
+embeddings:
+  model_name: "intfloat/multilingual-e5-small"
+  baseline_model_name: "all-MiniLM-L6-v2"   # Бейзлайн із ранньої версії SoilScout для порівняння в ЛР №3
+  dimension: 384
+  device: "cpu"
+  query_prefix: "query: "
+  passage_prefix: "passage: "
+
+vector_store:
+  provider: "chromadb"
+  persist_directory: "chroma_db"
+  collection_name: "soilscout_agronomic_corpus"
+  distance_metric: "cosine"
+
+retrieval:
+  dense_top_k: 20
+  bm25_top_k: 20
+  rrf_k: 60
+  final_top_k: 5
+
+generation:
+  provider: "ollama"
+  base_url: "http://localhost:11434"
+  model: "llama3.1:8b"         # Локально встановлена модель (альтернативи: qwen2.5:7b, llama3.2:3b)
+  temperature: 0.2
+  top_p: 0.85
+  max_tokens: 800
+  max_contract_retries: 1
+  refusal_marker: "НЕДОСТАТНЬО_КОНТЕКСТУ"

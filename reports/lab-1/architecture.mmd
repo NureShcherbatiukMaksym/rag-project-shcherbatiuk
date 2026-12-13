@@ -1,0 +1,42 @@
+flowchart TB
+    %% Контекстна діаграма архітектури SoilScout Agronomic RAG Engine
+
+    subgraph OFFLINE["1. Офлайн-пайплайн прийому та індексації даних (ЛР №2–3)"]
+        direction LR
+        SRC["Публічні джерела даних<br/>(UK Wikipedia CC BY-SA 4.0 +<br/>Агродосьє SoilScout CC BY 4.0)"]
+        ING["Пайплайн прийому даних<br/>(src/ingestion)<br/>UTF-8, HTML-strip, filter >=100,<br/>чанкування 300 слів / 15% overlap"]
+        JSONL[("chunks.jsonl<br/>chunk_id, source_doc_id,<br/>chunk_index, text, metadata")]
+        EMB["Сервіс ембедингів<br/>(src/embeddings)<br/>intfloat/multilingual-e5-small<br/>(384-dim, CPU)"]
+        SRC -->|"сирі документи"| ING
+        ING -->|"JSONL-чанки"| JSONL
+        JSONL -->|"passage: text"| EMB
+    end
+
+    subgraph STORAGE["2. Пошукові індекси (ЛР №3–4)"]
+        direction LR
+        VDB[("Векторний індекс<br/>ChromaDB (HNSW, cosine)<br/>вектори + метадані")]
+        BM25[("Лексичний індекс<br/>BM25Okapi (rank_bm25)<br/>токенізований корпус")]
+    end
+
+    EMB -->|"вектори + метадані"| VDB
+    JSONL -->|"тексти чанків"| BM25
+
+    subgraph ONLINE["3. Онлайн-конвеєр запиту, пошуку та генерації (ЛР №4–5)"]
+        direction TB
+        USER(["Користувач<br/>(Фермер / Агроном)"])
+        CLI["Інтерфейс користувача<br/>CLI (src/cli.py)<br/>+ Guard від prompt-injection"]
+        RET["Гібридний ретривер (src/retrieval)<br/>Dense (ChromaDB) + Sparse (BM25)<br/>Злиття: Reciprocal Rank Fusion (k=60)"]
+        LLM["Модель генерації (src/generation)<br/>Ollama API (localhost:11434)<br/>llama3.1:8b (temp=0.2)"]
+        VAL["Валідатор контракту виходу<br/>Парсинг [chunk_id], перевірка належності,<br/>1 retry або відмова при невідповідності"]
+
+        USER -->|"Запит природною мовою"| CLI
+        CLI -->|"Очищений запит"| RET
+        RET -->|"Top-5 чанків + IDs"| LLM
+        LLM -->|"Сира відповідь + цитати"| VAL
+        VAL -.->|"Повторний запит (max 1 retry)"| LLM
+        VAL -->|"JSON / консольна відповідь<br/>із підтвердженими цитатами"| CLI
+        CLI -->|"Обґрунтована порада або відмова"| USER
+    end
+
+    RET <-->|"query: text -> Top-20"| VDB
+    RET <-->|"токени -> Top-20"| BM25

@@ -1,0 +1,20 @@
+# Core utilities & config
+pyyaml>=6.0.1
+requests>=2.31.0
+tqdm>=4.66.0
+
+# Lab 2: Data ingestion, cleaning & chunking
+beautifulsoup4>=4.12.3
+pandas>=2.2.0
+
+# Lab 3: Embeddings & vector store
+sentence-transformers>=3.0.0
+chromadb>=0.5.0
+
+# Lab 4: Sparse search (BM25) & local LLM generation (Ollama)
+rank-bm25>=0.2.2
+ollama>=0.3.0
+
+# Lab 5: Testing & evaluation
+pytest>=8.2.0
+numpy>=1.26.0
