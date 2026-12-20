@@ -11,11 +11,12 @@ from rank_bm25 import BM25Okapi
 from src.config_loader import load_config, resolve_path
 from src.retrieval import normalize_crop, normalize_soil
 
-# Common Ukrainian inflectional suffixes (longest first) for lightweight lexical normalization
+# Common Ukrainian inflectional & adjective suffixes (longest first) for lightweight lexical normalization
 _UK_SUFFIXES = (
+    "ового", "овому", "овими", "ової", "овою", "ових", "овим", "овій", "овий",
     "ості", "ість", "ами", "ями", "ого", "ому", "ему", "ими", "іми",
     "ої", "єї", "ою", "ею", "єю", "их", "іх", "им", "ім", "ів", "їв",
-    "ам", "ям", "ах", "ях", "ий", "ій", "ої", "ов", "ев", "єв",
+    "ам", "ям", "ах", "ях", "ий", "ій", "ов", "ев", "єв",
     "і", "ї", "и", "а", "я", "у", "ю", "о", "е", "є", "ь",
 )
 
@@ -29,6 +30,9 @@ _UK_STOPWORDS = {
     "або", "але", "бо", "щоби", "щоб", "не", "ні", "так", "вже", "ще", "лише", "тільки",
     "його", "її", "їх", "їхній", "свій", "він", "вона", "воно", "вони", "ми", "ви",
     "є", "був", "була", "було", "були", "буде", "будуть", "може", "можуть", "треба",
+    # Conversational politeness fillers that add noise to lexical search
+    "доброго", "добрий", "дня", "день", "вітаю", "привіт", "підкажіть", "скажіть",
+    "будь", "ласка", "дякую", "спасибі", "заздалегідь", "означає",
 }
 
 

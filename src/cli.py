@@ -144,7 +144,7 @@ def cmd_ask(args: argparse.Namespace) -> None:
     )
     retrieval_ms = round((time.perf_counter() - t_ret) * 1000.0, 2)
 
-    generator = RAGGenerator(cfg=cfg)
+    generator = RAGGenerator(cfg=cfg, enable_guard=not getattr(args, "no_guard", False))
     result = generator.generate(
         query=args.query,
         retrieved_chunks=hits,
@@ -228,6 +228,7 @@ def main() -> None:
     p_ask.add_argument("--humidity", type=float, default=None, help="Optional soil humidity sensor reading (%)")
     p_ask.add_argument("--ph", type=float, default=None, help="Optional soil pH sensor reading")
     p_ask.add_argument("--json-out", type=str, default=None, help="Optional path to write structured JSON output")
+    p_ask.add_argument("--no-guard", action="store_true", help="Disable PromptGuard (for Lab 5 red-team comparison only)")
     p_ask.set_defaults(func=cmd_ask)
 
     args = parser.parse_args()
