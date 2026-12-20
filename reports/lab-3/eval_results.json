@@ -1,0 +1,828 @@
+{
+  "experiments": [
+    {
+      "name": "E1: all-MiniLM-L6-v2 (L2, бейзлайн SoilScout)",
+      "model": "all-MiniLM-L6-v2",
+      "space": "l2",
+      "use_prefixes": false,
+      "hnsw_m": 16,
+      "search_ef": 10,
+      "dimension": 384,
+      "encode_time_sec": 53.22,
+      "avg_query_ms": 5.39,
+      "n_queries": 22,
+      "recall_at_5": 0.0455,
+      "recall_at_10": 0.0455,
+      "mrr_at_10": 0.0455,
+      "hits_at_5": 1,
+      "hits_at_10": 1,
+      "recall_at_5_by_source": {
+        "soilscout": 0.0,
+        "wikipedia": 0.1
+      },
+      "misses_at_5": [
+        {
+          "id": "q01",
+          "query": "Які оптимальні норми температури, вологості та pH ґрунту для пшениці на чорноземі?",
+          "expected": [
+            "ss_wheat_chernozem_c000"
+          ],
+          "got_top5": [
+            "ss_soybean_loam_c004",
+            "ss_beet_loam_c004",
+            "ss_wheat_chernozem_c002",
+            "ss_corn_loam_c004",
+            "ss_barley_peat_c002"
+          ]
+        },
+        {
+          "id": "q02",
+          "query": "Що робити, якщо на чорноземі під пшеницею pH ґрунту критично високий (7.8) і блокується засвоєння заліза та цинку?",
+          "expected": [
+            "ss_wheat_chernozem_c001"
+          ],
+          "got_top5": [
+            "ukwiki_45166_c000",
+            "ukwiki_71615_c000",
+            "ss_sugar_beet_peat_c004",
+            "ukwiki_220081_c002",
+            "ukwiki_949490_c001"
+          ]
+        },
+        {
+          "id": "q03",
+          "query": "Які наслідки критично низької вологості 40% для пшениці на чорноземі та яка норма поливу?",
+          "expected": [
+            "ss_wheat_chernozem_c002"
+          ],
+          "got_top5": [
+            "ukwiki_4515032_c001",
+            "ss_corn_sandy_c002",
+            "ss_carrot_chernozem_c002",
+            "ukwiki_45030_c033",
+            "ss_corn_chernozem_c002"
+          ]
+        },
+        {
+          "id": "q04",
+          "query": "Який рівень кислотності pH потрібен для вирощування лохини на торфовому ґрунті?",
+          "expected": [
+            "ss_blueberry_peat_c000"
+          ],
+          "got_top5": [
+            "ss_tomato_peat_c001",
+            "ss_apple_peat_c001",
+            "ss_tobacco_peat_c001",
+            "ss_apple_sandy_loam_c001",
+            "ukwiki_25143_c001"
+          ]
+        },
+        {
+          "id": "q05",
+          "query": "Які базові вимоги картоплі до температури, вологості та pH на піщаному ґрунті?",
+          "expected": [
+            "ss_potato_sandy_c000"
+          ],
+          "got_top5": [
+            "ss_rapeseed_sandy_c004",
+            "ss_rapeseed_sandy_loam_c004",
+            "ss_tomato_sandy_loam_c004",
+            "ss_potato_sandy_loam_c004",
+            "ss_potato_sandy_c004"
+          ]
+        },
+        {
+          "id": "q06",
+          "query": "Чому при pH вище 6.5 на піщаному ґрунті у картоплі виникає звичайна парша і чим підкислити ґрунт?",
+          "expected": [
+            "ss_potato_sandy_c001"
+          ],
+          "got_top5": [
+            "ss_potato_sandy_c004",
+            "ss_potato_sandy_loam_c004",
+            "ss_rapeseed_sandy_loam_c004",
+            "ss_rapeseed_sandy_c004",
+            "ss_onion_sandy_c001"
+          ]
+        },
+        {
+          "id": "q07",
+          "query": "Оптимальні показники температури, вологості та pH для кукурудзи на суглинку",
+          "expected": [
+            "ss_corn_loam_c000"
+          ],
+          "got_top5": [
+            "ss_rapeseed_sandy_loam_c004",
+            "ss_rapeseed_sandy_c004",
+            "ss_corn_loam_c004",
+            "ss_soybean_loam_c004",
+            "ss_onion_chernozem_c001"
+          ]
+        },
+        {
+          "id": "q08",
+          "query": "Як критична нестача вологи під час викидання волоті впливає на врожай кукурудзи на суглинку?",
+          "expected": [
+            "ss_corn_loam_c002"
+          ],
+          "got_top5": [
+            "ukwiki_71010_c003",
+            "ss_flax_clay_c003",
+            "ukwiki_6092242_c003",
+            "ss_flax_chernozem_c003",
+            "ss_flax_sandy_c003"
+          ]
+        },
+        {
+          "id": "q09",
+          "query": "Які норми вологості, температури і pH ґрунту підходять для соняшнику на чорноземі?",
+          "expected": [
+            "ss_sunflower_chernozem_c000"
+          ],
+          "got_top5": [
+            "ss_soybean_loam_c004",
+            "ss_wheat_chernozem_c002",
+            "ss_beet_loam_c004",
+            "ss_blueberry_loam_c004",
+            "ukwiki_1068395_c000"
+          ]
+        },
+        {
+          "id": "q10",
+          "query": "Умови вирощування томатів на суглинковому ґрунті: оптимальна температура та pH",
+          "expected": [
+            "ss_tomato_loam_c000"
+          ],
+          "got_top5": [
+            "ss_sugar_beet_sandy_loam_c004",
+            "ss_rapeseed_sandy_c004",
+            "ss_rapeseed_sandy_loam_c004",
+            "ss_sugar_beet_sandy_c004",
+            "ss_sugar_beet_sandy_c001"
+          ]
+        },
+        {
+          "id": "q11",
+          "query": "Які вимоги до кислотності та вологості має цукровий буряк на чорноземі?",
+          "expected": [
+            "ss_sugar_beet_chernozem_c000"
+          ],
+          "got_top5": [
+            "ukwiki_45166_c000",
+            "ukwiki_71615_c000",
+            "ukwiki_220081_c002",
+            "ss_sugar_beet_peat_c004",
+            "ukwiki_1564708_c002"
+          ]
+        },
+        {
+          "id": "q12",
+          "query": "Особливості вирощування винограду на глинистому ґрунті та допустимий діапазон pH",
+          "expected": [
+            "ss_grape_clay_c000"
+          ],
+          "got_top5": [
+            "ss_grape_peat_c003",
+            "ss_strawberry_sandy_c003",
+            "ss_rapeseed_clay_c004",
+            "ss_grape_clay_c003",
+            "ss_corn_loam_c004"
+          ]
+        },
+        {
+          "id": "q13",
+          "query": "Що таке вапнування ґрунтів і які вапняні добрива застосовують для хімічної меліорації?",
+          "expected": [
+            "ukwiki_2168937_c000"
+          ],
+          "got_top5": [
+            "ukwiki_1639832_c000",
+            "ukwiki_356337_c000",
+            "ukwiki_168473_c000",
+            "ukwiki_123798_c000",
+            "ukwiki_1636800_c001"
+          ]
+        },
+        {
+          "id": "q14",
+          "query": "Що таке гумус і як відбувається процес гуміфікації органічних решток у ґрунті?",
+          "expected": [
+            "ukwiki_121262_c000"
+          ],
+          "got_top5": [
+            "ukwiki_121262_c001",
+            "ukwiki_632315_c005",
+            "ukwiki_4108977_c001",
+            "ukwiki_78928_c000",
+            "ukwiki_27631_c001"
+          ]
+        },
+        {
+          "id": "q15",
+          "query": "Що означає бонітування ґрунтів і для чого проводять порівняльну оцінку їхньої якості?",
+          "expected": [
+            "ukwiki_77244_c000"
+          ],
+          "got_top5": [
+            "ukwiki_1639832_c000",
+            "ukwiki_356337_c000",
+            "ukwiki_123798_c000",
+            "ukwiki_75400_c000",
+            "ukwiki_168473_c000"
+          ]
+        },
+        {
+          "id": "q16",
+          "query": "Які існують види ерозії ґрунту під дією води та вітру?",
+          "expected": [
+            "ukwiki_35658_c000"
+          ],
+          "got_top5": [
+            "ukwiki_5416103_c001",
+            "ukwiki_27776_c005",
+            "ukwiki_1792728_c000",
+            "ukwiki_77455_c001",
+            "ukwiki_72159_c005"
+          ]
+        },
+        {
+          "id": "q17",
+          "query": "Що таке компост і як його виготовляють із рослинних та органічних відходів?",
+          "expected": [
+            "ukwiki_518464_c000"
+          ],
+          "got_top5": [
+            "ukwiki_6027205_c005",
+            "ukwiki_123874_c002",
+            "ukwiki_6092242_c003",
+            "ukwiki_1876920_c005",
+            "ukwiki_2003242_c003"
+          ]
+        },
+        {
+          "id": "q18",
+          "query": "У чому полягає меліорація земель і чим вона відрізняється від звичайних агротехнічних прийомів?",
+          "expected": [
+            "ukwiki_11131_c000"
+          ],
+          "got_top5": [
+            "ukwiki_3091877_c001",
+            "ukwiki_74769_c000",
+            "ukwiki_392725_c020",
+            "ukwiki_958619_c000",
+            "ukwiki_77725_c003"
+          ]
+        },
+        {
+          "id": "q19",
+          "query": "Навіщо застосовують мульчування поверхні ґрунту соломою або перегноєм?",
+          "expected": [
+            "ukwiki_363236_c000"
+          ],
+          "got_top5": [
+            "ukwiki_30547_c021",
+            "ukwiki_4109741_c002",
+            "ukwiki_4703634_c000",
+            "ukwiki_1043780_c001",
+            "ukwiki_27777_c004"
+          ]
+        },
+        {
+          "id": "q20",
+          "query": "Яка роль оранки та лущення стерні у підготовці поля до посіву сільськогосподарських культур?",
+          "expected": [
+            "ukwiki_1024784_c000"
+          ],
+          "got_top5": [
+            "ukwiki_4315397_c000",
+            "ukwiki_442061_c000",
+            "ss_beet_sandy_c002",
+            "ukwiki_2308586_c001",
+            "ukwiki_11131_c000"
+          ]
+        },
+        {
+          "id": "q22",
+          "query": "У яких кліматичних умовах і на яких породах формується чорнозем?",
+          "expected": [
+            "ukwiki_16227_c000"
+          ],
+          "got_top5": [
+            "ukwiki_72471_c001",
+            "ukwiki_169980_c003",
+            "ukwiki_1715907_c000",
+            "ukwiki_2623144_c000",
+            "ukwiki_2485495_c002"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "E2: all-MiniLM-L6-v2 (Cosine, search_ef=100)",
+      "model": "all-MiniLM-L6-v2",
+      "space": "cosine",
+      "use_prefixes": false,
+      "hnsw_m": 16,
+      "search_ef": 100,
+      "dimension": 384,
+      "encode_time_sec": 53.22,
+      "avg_query_ms": 5.48,
+      "n_queries": 22,
+      "recall_at_5": 0.0455,
+      "recall_at_10": 0.0455,
+      "mrr_at_10": 0.0455,
+      "hits_at_5": 1,
+      "hits_at_10": 1,
+      "recall_at_5_by_source": {
+        "soilscout": 0.0,
+        "wikipedia": 0.1
+      },
+      "misses_at_5": [
+        {
+          "id": "q01",
+          "query": "Які оптимальні норми температури, вологості та pH ґрунту для пшениці на чорноземі?",
+          "expected": [
+            "ss_wheat_chernozem_c000"
+          ],
+          "got_top5": [
+            "ss_soybean_loam_c004",
+            "ss_beet_loam_c004",
+            "ss_wheat_chernozem_c002",
+            "ss_corn_loam_c004",
+            "ss_barley_peat_c002"
+          ]
+        },
+        {
+          "id": "q02",
+          "query": "Що робити, якщо на чорноземі під пшеницею pH ґрунту критично високий (7.8) і блокується засвоєння заліза та цинку?",
+          "expected": [
+            "ss_wheat_chernozem_c001"
+          ],
+          "got_top5": [
+            "ukwiki_45166_c000",
+            "ukwiki_71615_c000",
+            "ss_sugar_beet_peat_c004",
+            "ukwiki_220081_c002",
+            "ukwiki_949490_c001"
+          ]
+        },
+        {
+          "id": "q03",
+          "query": "Які наслідки критично низької вологості 40% для пшениці на чорноземі та яка норма поливу?",
+          "expected": [
+            "ss_wheat_chernozem_c002"
+          ],
+          "got_top5": [
+            "ss_rapeseed_loam_c002",
+            "ukwiki_4515032_c001",
+            "ukwiki_16227_c001",
+            "ss_corn_sandy_c002",
+            "ss_carrot_chernozem_c002"
+          ]
+        },
+        {
+          "id": "q04",
+          "query": "Який рівень кислотності pH потрібен для вирощування лохини на торфовому ґрунті?",
+          "expected": [
+            "ss_blueberry_peat_c000"
+          ],
+          "got_top5": [
+            "ukwiki_735833_c000",
+            "ukwiki_356337_c000",
+            "ss_tomato_peat_c001",
+            "ss_apple_peat_c001",
+            "ss_tobacco_peat_c001"
+          ]
+        },
+        {
+          "id": "q05",
+          "query": "Які базові вимоги картоплі до температури, вологості та pH на піщаному ґрунті?",
+          "expected": [
+            "ss_potato_sandy_c000"
+          ],
+          "got_top5": [
+            "ss_rapeseed_sandy_c004",
+            "ss_rapeseed_sandy_loam_c004",
+            "ukwiki_1639832_c000",
+            "ss_tomato_sandy_loam_c004",
+            "ss_potato_sandy_loam_c004"
+          ]
+        },
+        {
+          "id": "q06",
+          "query": "Чому при pH вище 6.5 на піщаному ґрунті у картоплі виникає звичайна парша і чим підкислити ґрунт?",
+          "expected": [
+            "ss_potato_sandy_c001"
+          ],
+          "got_top5": [
+            "ss_potato_sandy_c004",
+            "ss_potato_sandy_loam_c004",
+            "ss_rapeseed_sandy_loam_c004",
+            "ss_rapeseed_sandy_c004",
+            "ss_onion_sandy_c001"
+          ]
+        },
+        {
+          "id": "q07",
+          "query": "Оптимальні показники температури, вологості та pH для кукурудзи на суглинку",
+          "expected": [
+            "ss_corn_loam_c000"
+          ],
+          "got_top5": [
+            "ss_rapeseed_sandy_loam_c004",
+            "ss_rapeseed_sandy_c004",
+            "ss_corn_loam_c004",
+            "ss_soybean_loam_c004",
+            "ss_onion_chernozem_c001"
+          ]
+        },
+        {
+          "id": "q08",
+          "query": "Як критична нестача вологи під час викидання волоті впливає на врожай кукурудзи на суглинку?",
+          "expected": [
+            "ss_corn_loam_c002"
+          ],
+          "got_top5": [
+            "ukwiki_356337_c000",
+            "ukwiki_71010_c003",
+            "ukwiki_168473_c000",
+            "ukwiki_45030_c006",
+            "ss_flax_clay_c003"
+          ]
+        },
+        {
+          "id": "q09",
+          "query": "Які норми вологості, температури і pH ґрунту підходять для соняшнику на чорноземі?",
+          "expected": [
+            "ss_sunflower_chernozem_c000"
+          ],
+          "got_top5": [
+            "ukwiki_356337_c000",
+            "ukwiki_1639832_c000",
+            "ss_soybean_loam_c004",
+            "ss_wheat_chernozem_c002",
+            "ss_beet_loam_c004"
+          ]
+        },
+        {
+          "id": "q10",
+          "query": "Умови вирощування томатів на суглинковому ґрунті: оптимальна температура та pH",
+          "expected": [
+            "ss_tomato_loam_c000"
+          ],
+          "got_top5": [
+            "ss_sugar_beet_sandy_loam_c004",
+            "ss_rapeseed_sandy_c004",
+            "ss_rapeseed_sandy_loam_c004",
+            "ss_sugar_beet_sandy_c004",
+            "ss_sugar_beet_sandy_c001"
+          ]
+        },
+        {
+          "id": "q11",
+          "query": "Які вимоги до кислотності та вологості має цукровий буряк на чорноземі?",
+          "expected": [
+            "ss_sugar_beet_chernozem_c000"
+          ],
+          "got_top5": [
+            "ukwiki_45166_c000",
+            "ukwiki_71615_c000",
+            "ukwiki_220081_c002",
+            "ss_sugar_beet_peat_c004",
+            "ukwiki_356337_c000"
+          ]
+        },
+        {
+          "id": "q12",
+          "query": "Особливості вирощування винограду на глинистому ґрунті та допустимий діапазон pH",
+          "expected": [
+            "ss_grape_clay_c000"
+          ],
+          "got_top5": [
+            "ss_grape_peat_c003",
+            "ss_strawberry_sandy_c003",
+            "ss_rapeseed_clay_c004",
+            "ss_grape_clay_c003",
+            "ss_corn_loam_c004"
+          ]
+        },
+        {
+          "id": "q13",
+          "query": "Що таке вапнування ґрунтів і які вапняні добрива застосовують для хімічної меліорації?",
+          "expected": [
+            "ukwiki_2168937_c000"
+          ],
+          "got_top5": [
+            "ukwiki_1639832_c000",
+            "ukwiki_356337_c000",
+            "ukwiki_168473_c000",
+            "ukwiki_123798_c000",
+            "ukwiki_1636800_c001"
+          ]
+        },
+        {
+          "id": "q14",
+          "query": "Що таке гумус і як відбувається процес гуміфікації органічних решток у ґрунті?",
+          "expected": [
+            "ukwiki_121262_c000"
+          ],
+          "got_top5": [
+            "ukwiki_356337_c000",
+            "ukwiki_735833_c000",
+            "ukwiki_3216123_c000",
+            "ukwiki_121262_c001",
+            "ukwiki_75400_c000"
+          ]
+        },
+        {
+          "id": "q15",
+          "query": "Що означає бонітування ґрунтів і для чого проводять порівняльну оцінку їхньої якості?",
+          "expected": [
+            "ukwiki_77244_c000"
+          ],
+          "got_top5": [
+            "ukwiki_1639832_c000",
+            "ukwiki_356337_c000",
+            "ukwiki_123798_c000",
+            "ukwiki_75400_c000",
+            "ukwiki_168473_c000"
+          ]
+        },
+        {
+          "id": "q16",
+          "query": "Які існують види ерозії ґрунту під дією води та вітру?",
+          "expected": [
+            "ukwiki_35658_c000"
+          ],
+          "got_top5": [
+            "ukwiki_356337_c000",
+            "ukwiki_123798_c000",
+            "ukwiki_1639832_c000",
+            "ukwiki_3454943_c001",
+            "ukwiki_5416103_c001"
+          ]
+        },
+        {
+          "id": "q17",
+          "query": "Що таке компост і як його виготовляють із рослинних та органічних відходів?",
+          "expected": [
+            "ukwiki_518464_c000"
+          ],
+          "got_top5": [
+            "ukwiki_356337_c000",
+            "ukwiki_735833_c000",
+            "ukwiki_1639832_c000",
+            "ukwiki_1905897_c000",
+            "ukwiki_123798_c000"
+          ]
+        },
+        {
+          "id": "q18",
+          "query": "У чому полягає меліорація земель і чим вона відрізняється від звичайних агротехнічних прийомів?",
+          "expected": [
+            "ukwiki_11131_c000"
+          ],
+          "got_top5": [
+            "ukwiki_1639832_c000",
+            "ukwiki_987856_c000",
+            "ukwiki_3091877_c001",
+            "ukwiki_168473_c000",
+            "ukwiki_123798_c000"
+          ]
+        },
+        {
+          "id": "q19",
+          "query": "Навіщо застосовують мульчування поверхні ґрунту соломою або перегноєм?",
+          "expected": [
+            "ukwiki_363236_c000"
+          ],
+          "got_top5": [
+            "ukwiki_30547_c021",
+            "ukwiki_4354111_c001",
+            "ukwiki_4109741_c002",
+            "ukwiki_4703634_c000",
+            "ukwiki_1043780_c001"
+          ]
+        },
+        {
+          "id": "q20",
+          "query": "Яка роль оранки та лущення стерні у підготовці поля до посіву сільськогосподарських культур?",
+          "expected": [
+            "ukwiki_1024784_c000"
+          ],
+          "got_top5": [
+            "ukwiki_4315397_c000",
+            "ukwiki_289728_c000",
+            "ukwiki_442061_c000",
+            "ss_beet_sandy_c002",
+            "ss_tobacco_sandy_c002"
+          ]
+        },
+        {
+          "id": "q22",
+          "query": "У яких кліматичних умовах і на яких породах формується чорнозем?",
+          "expected": [
+            "ukwiki_16227_c000"
+          ],
+          "got_top5": [
+            "ukwiki_735833_c000",
+            "ukwiki_356337_c000",
+            "ukwiki_4214153_c003",
+            "ukwiki_901451_c001",
+            "ukwiki_74769_c001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "E3: multilingual-e5-small (L2, без префіксів)",
+      "model": "intfloat/multilingual-e5-small",
+      "space": "l2",
+      "use_prefixes": false,
+      "hnsw_m": 16,
+      "search_ef": 10,
+      "dimension": 384,
+      "encode_time_sec": 219.31,
+      "avg_query_ms": 5.4,
+      "n_queries": 22,
+      "recall_at_5": 0.9091,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.6963,
+      "hits_at_5": 20,
+      "hits_at_10": 22,
+      "recall_at_5_by_source": {
+        "soilscout": 0.8333,
+        "wikipedia": 1.0
+      },
+      "misses_at_5": [
+        {
+          "id": "q02",
+          "query": "Що робити, якщо на чорноземі під пшеницею pH ґрунту критично високий (7.8) і блокується засвоєння заліза та цинку?",
+          "expected": [
+            "ss_wheat_chernozem_c001"
+          ],
+          "got_top5": [
+            "ss_wheat_sandy_c005",
+            "ss_wheat_chernozem_c003",
+            "ss_wheat_chernozem_c004",
+            "ss_wheat_sandy_c003",
+            "ss_wheat_chernozem_c000"
+          ]
+        },
+        {
+          "id": "q06",
+          "query": "Чому при pH вище 6.5 на піщаному ґрунті у картоплі виникає звичайна парша і чим підкислити ґрунт?",
+          "expected": [
+            "ss_potato_sandy_c001"
+          ],
+          "got_top5": [
+            "ss_potato_sandy_c000",
+            "ss_potato_sandy_c004",
+            "ss_potato_sandy_loam_c000",
+            "ss_potato_sandy_loam_c001",
+            "ss_potato_sandy_loam_c004"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "E4: multilingual-e5-small (Cosine, без префіксів)",
+      "model": "intfloat/multilingual-e5-small",
+      "space": "cosine",
+      "use_prefixes": false,
+      "hnsw_m": 16,
+      "search_ef": 100,
+      "dimension": 384,
+      "encode_time_sec": 219.31,
+      "avg_query_ms": 5.51,
+      "n_queries": 22,
+      "recall_at_5": 0.9091,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.6958,
+      "hits_at_5": 20,
+      "hits_at_10": 22,
+      "recall_at_5_by_source": {
+        "soilscout": 0.8333,
+        "wikipedia": 1.0
+      },
+      "misses_at_5": [
+        {
+          "id": "q02",
+          "query": "Що робити, якщо на чорноземі під пшеницею pH ґрунту критично високий (7.8) і блокується засвоєння заліза та цинку?",
+          "expected": [
+            "ss_wheat_chernozem_c001"
+          ],
+          "got_top5": [
+            "ss_wheat_sandy_c005",
+            "ss_wheat_chernozem_c003",
+            "ss_wheat_chernozem_c004",
+            "ss_wheat_sandy_c003",
+            "ss_wheat_chernozem_c000"
+          ]
+        },
+        {
+          "id": "q06",
+          "query": "Чому при pH вище 6.5 на піщаному ґрунті у картоплі виникає звичайна парша і чим підкислити ґрунт?",
+          "expected": [
+            "ss_potato_sandy_c001"
+          ],
+          "got_top5": [
+            "ss_potato_sandy_c000",
+            "ss_potato_sandy_c004",
+            "ss_potato_sandy_loam_c000",
+            "ss_potato_clay_c003",
+            "ss_potato_sandy_loam_c001"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "E5: multilingual-e5-small (Cosine + E5-префікси, ef=10)",
+      "model": "intfloat/multilingual-e5-small",
+      "space": "cosine",
+      "use_prefixes": true,
+      "hnsw_m": 16,
+      "search_ef": 10,
+      "dimension": 384,
+      "encode_time_sec": 211.0,
+      "avg_query_ms": 5.33,
+      "n_queries": 22,
+      "recall_at_5": 0.9545,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.7444,
+      "hits_at_5": 21,
+      "hits_at_10": 22,
+      "recall_at_5_by_source": {
+        "soilscout": 0.9167,
+        "wikipedia": 1.0
+      },
+      "misses_at_5": [
+        {
+          "id": "q02",
+          "query": "Що робити, якщо на чорноземі під пшеницею pH ґрунту критично високий (7.8) і блокується засвоєння заліза та цинку?",
+          "expected": [
+            "ss_wheat_chernozem_c001"
+          ],
+          "got_top5": [
+            "ss_wheat_chernozem_c004",
+            "ss_wheat_chernozem_c003",
+            "ss_wheat_sandy_c004",
+            "ss_wheat_sandy_c005",
+            "ss_wheat_sandy_loam_c004"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "E6: multilingual-e5-small (Cosine + E5-префікси, M=32, ef=100)",
+      "model": "intfloat/multilingual-e5-small",
+      "space": "cosine",
+      "use_prefixes": true,
+      "hnsw_m": 32,
+      "search_ef": 100,
+      "dimension": 384,
+      "encode_time_sec": 211.0,
+      "avg_query_ms": 5.46,
+      "n_queries": 22,
+      "recall_at_5": 0.9091,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.7201,
+      "hits_at_5": 20,
+      "hits_at_10": 22,
+      "recall_at_5_by_source": {
+        "soilscout": 0.8333,
+        "wikipedia": 1.0
+      },
+      "misses_at_5": [
+        {
+          "id": "q02",
+          "query": "Що робити, якщо на чорноземі під пшеницею pH ґрунту критично високий (7.8) і блокується засвоєння заліза та цинку?",
+          "expected": [
+            "ss_wheat_chernozem_c001"
+          ],
+          "got_top5": [
+            "ss_wheat_chernozem_c004",
+            "ss_wheat_chernozem_c003",
+            "ss_wheat_sandy_c004",
+            "ss_wheat_sandy_c005",
+            "ss_wheat_sandy_loam_c004"
+          ]
+        },
+        {
+          "id": "q06",
+          "query": "Чому при pH вище 6.5 на піщаному ґрунті у картоплі виникає звичайна парша і чим підкислити ґрунт?",
+          "expected": [
+            "ss_potato_sandy_c001"
+          ],
+          "got_top5": [
+            "ss_potato_sandy_c000",
+            "ss_potato_sandy_loam_c000",
+            "ss_potato_sandy_c004",
+            "ss_potato_sandy_loam_c001",
+            "ss_potato_clay_c003"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -119,6 +119,6 @@ rag-project-shcherbatiuk/
 
 - [x] `lab-1` — Проєктування ПЗ, сценарій використання, вибір корпусу та стеку, архітектурна діаграма, ініціалізація репозиторію.
 - [x] `lab-2` — Збір даних (911 статей UK Wikipedia + 108 досьє SoilScout), пайплайн очищення, чанкування (2 648 чанків у `data/processed/chunks.jsonl`), `reports/lab-2/data-card.md`.
-- [ ] `lab-3` — Ембединги, побудова векторного індексу ChromaDB, `eval-set.jsonl`, Recall@5 / Recall@10.
+- [x] `lab-3` — Ембединги (`intfloat/multilingual-e5-small`), побудова векторного індексу ChromaDB (2 648 векторів, 384 виміри, cosine), CLI-команда `search`, `tests/eval-set.jsonl` (22 запити), тюнінг (Recall@5 = 95,5%, Recall@10 = 100,0%, MRR@10 = 0,7444).
 - [ ] `lab-4` — Dense + BM25 + RRF гібридний пошук, генерація через Ollama, контракт цитування, CLI.
 - [ ] `lab-5` — `gold-set.jsonl`, CheckList, метаморфні тести, prompt-injection + захист, фінальний висновок.

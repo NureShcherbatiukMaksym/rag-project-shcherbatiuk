@@ -1,0 +1,14 @@
+{
+  "model_name": "intfloat/multilingual-e5-small",
+  "dimension": 384,
+  "vector_count": 2648,
+  "distance_metric": "cosine",
+  "hnsw_M": 32,
+  "hnsw_construction_ef": 200,
+  "hnsw_search_ef": 100,
+  "use_prefixes": true,
+  "persist_directory": "D:\\Program Files\\PyCharm\\rag-project-shcherbatiuk\\chroma_db",
+  "disk_size_mb": 58.47,
+  "encode_time_sec": 211.78,
+  "total_build_time_sec": 244.5
+}
