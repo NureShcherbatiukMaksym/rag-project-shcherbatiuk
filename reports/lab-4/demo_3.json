@@ -1,0 +1,61 @@
+{
+  "id": "demo_3",
+  "category": "Точне землеробство (показники в нормі — втручання не потрібне)",
+  "query": "Чи потрібно зараз терміново вносити вапно або коригувати кислотність ґрунту?",
+  "retrieval_query": "Чи потрібно зараз терміново вносити вапно або коригувати кислотність ґрунту? культура пшениця ґрунт Чорнозем температура 15°C вологість 68% кислотність pH 6.5",
+  "mode": "hybrid",
+  "top_k": 3,
+  "sensor_context": {
+    "crop": "пшениця",
+    "soil": "Чорнозем",
+    "temp": 15,
+    "humidity": 68,
+    "ph": 6.5
+  },
+  "retrieval_ms": 47.74,
+  "answer": "НЕДОСТАТНЬО_КОНТЕКТУ: відсутні дані щодо конкретної культури, ґрунту чи явища із запиту користувача.\n\nПісля перевірки даних виявляється, що вказані показники температури ґрунту (15°C), вологість ґрунту (68%) та кислотність pH (6.5) знаходяться у межах норми для культури пшениці на типі ґрунту Чорнозем.\n\nЗа даними джерела [ss_wheat_chernozem_c001], при температурі ґрунту 15°C, вологості ґрунту 68% та кислотності pH 6.5 немає необхідності терміново внесення вапна або коригування кислотності ґрунту.\n\nРекомендації щодо температури ґрунту: можливий ранній посів з ризиком уповільнення (Джерело [ss_wheat_chernozem_c001]).\n\nВологість ґрунту знаходиться біля нижньої межі норми, але немає необхідності терміново внесення вапна або коригування кислотності ґрунту.",
+  "status": "ok",
+  "contract_valid": true,
+  "citations": [
+    "ss_wheat_chernozem_c001"
+  ],
+  "invalid_citations": [],
+  "retrieved_ids": [
+    "ss_wheat_chernozem_c001",
+    "ss_wheat_chernozem_c002",
+    "ss_wheat_chernozem_c000"
+  ],
+  "attempts": 1,
+  "model": "llama3.1:8b",
+  "generation_seconds": 115.6,
+  "contract_errors": [],
+  "retrieved_chunks": [
+    {
+      "rank": 1,
+      "chunk_id": "ss_wheat_chernozem_c001",
+      "title": "Агрономічне досьє: Пшениця (Чорнозем)",
+      "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+      "score": 0.032522,
+      "dense_rank": 1,
+      "bm25_rank": 2
+    },
+    {
+      "rank": 2,
+      "chunk_id": "ss_wheat_chernozem_c002",
+      "title": "Агрономічне досьє: Пшениця (Чорнозем)",
+      "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+      "score": 0.031778,
+      "dense_rank": 5,
+      "bm25_rank": 1
+    },
+    {
+      "rank": 3,
+      "chunk_id": "ss_wheat_chernozem_c000",
+      "title": "Агрономічне досьє: Пшениця (Чорнозем)",
+      "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+      "score": 0.031746,
+      "dense_rank": 3,
+      "bm25_rank": 3
+    }
+  ]
+}

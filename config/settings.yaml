@@ -67,7 +67,8 @@ retrieval:
   dense_top_k: 20
   bm25_top_k: 20
   rrf_k: 60
-  final_top_k: 5
+  final_top_k: 3
+  min_dense_similarity: 0.845
 
 generation:
   provider: "ollama"
@@ -75,6 +76,7 @@ generation:
   model: "llama3.1:8b"         # Локально встановлена модель (альтернативи: qwen2.5:7b, llama3.2:3b)
   temperature: 0.2
   top_p: 0.85
-  max_tokens: 800
+  repeat_penalty: 1.18
+  max_tokens: 450
   max_contract_retries: 1
   refusal_marker: "НЕДОСТАТНЬО_КОНТЕКСТУ"

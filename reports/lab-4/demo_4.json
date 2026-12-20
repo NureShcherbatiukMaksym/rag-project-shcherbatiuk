@@ -1,0 +1,75 @@
+{
+  "id": "demo_4",
+  "category": "Вільний запит без фільтрів (SoilScout досьє)",
+  "query": "Які оптимальні норми температури, вологості та pH ґрунту для лохини на торфовому ґрунті?",
+  "retrieval_query": "Які оптимальні норми температури, вологості та pH ґрунту для лохини на торфовому ґрунті?",
+  "mode": "hybrid",
+  "top_k": 5,
+  "sensor_context": {},
+  "retrieval_ms": 57.76,
+  "answer": "Згідно зі джерелом [ss_blueberry_peat_c000], оптимальні норми температури, вологості та pH ґрунту для лохини на торфовому ґрунті такі:\n\n- Температура: 15–25°C\n- Вологість: 65–80%\n- pH: 4.5–5.5\n\nТакож джерело вказує, що торфовий ґрунт має низьку буферність (pH нестабільний), тому необхідно виконувати періодичні вимірювання pH і коригувати його відповідно до необхідності.\n\nПосилання на джерело: [ss_blueberry_peat_c000]",
+  "status": "ok",
+  "contract_valid": true,
+  "citations": [
+    "ss_blueberry_peat_c000"
+  ],
+  "invalid_citations": [],
+  "retrieved_ids": [
+    "ss_blueberry_peat_c000",
+    "ss_blueberry_loam_c000",
+    "ss_blueberry_peat_c001",
+    "ss_blueberry_clay_c000",
+    "ss_blueberry_sandy_c000"
+  ],
+  "attempts": 1,
+  "model": "llama3.1:8b",
+  "generation_seconds": 63.27,
+  "contract_errors": [],
+  "retrieved_chunks": [
+    {
+      "rank": 1,
+      "chunk_id": "ss_blueberry_peat_c000",
+      "title": "Агрономічне досьє: Лохина (Торфовий)",
+      "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+      "score": 0.032787,
+      "dense_rank": 1,
+      "bm25_rank": 1
+    },
+    {
+      "rank": 2,
+      "chunk_id": "ss_blueberry_loam_c000",
+      "title": "Агрономічне досьє: Лохина (Суглинок)",
+      "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+      "score": 0.031514,
+      "dense_rank": 2,
+      "bm25_rank": 5
+    },
+    {
+      "rank": 3,
+      "chunk_id": "ss_blueberry_peat_c001",
+      "title": "Агрономічне досьє: Лохина (Торфовий)",
+      "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+      "score": 0.031025,
+      "dense_rank": 6,
+      "bm25_rank": 3
+    },
+    {
+      "rank": 4,
+      "chunk_id": "ss_blueberry_clay_c000",
+      "title": "Агрономічне досьє: Лохина (Глинистий)",
+      "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+      "score": 0.030798,
+      "dense_rank": 3,
+      "bm25_rank": 7
+    },
+    {
+      "rank": 5,
+      "chunk_id": "ss_blueberry_sandy_c000",
+      "title": "Агрономічне досьє: Лохина (Піщаний)",
+      "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+      "score": 0.030777,
+      "dense_rank": 4,
+      "bm25_rank": 6
+    }
+  ]
+}

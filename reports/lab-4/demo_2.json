@@ -1,0 +1,81 @@
+{
+  "id": "demo_2",
+  "category": "Точне землеробство (датчики, лужний піщаний ґрунт)",
+  "query": "Чи безпечний такий рівень кислотності для картоплі на піщаному ґрунті і які заходи потрібно вжити?",
+  "retrieval_query": "Чи безпечний такий рівень кислотності для картоплі на піщаному ґрунті і які заходи потрібно вжити? культура картопля ґрунт Піщаний температура 18°C вологість 70% кислотність pH 7.2",
+  "mode": "hybrid",
+  "top_k": 5,
+  "sensor_context": {
+    "crop": "картопля",
+    "soil": "Піщаний",
+    "temp": 18,
+    "humidity": 70,
+    "ph": 7.2
+  },
+  "retrieval_ms": 568.36,
+  "answer": "На підставі даних джерела [ss_potato_sandy_c003], рівень кислотності pH 7.2 вважається критично високим для картоплі на піщаному ґрунті.\n\nПри рівні pH>6.5 розвивається звичайна парша (Streptomyces), яка може завдати шкоди бульбам картоплі.\n\nРекомендації щодо зниження рівня кислотності:\n\n* Використання колоїдної сірки або кислого торфу для зниження рівня pH.\n* Перевірити вміст CaCO3 в ґрунті та здійснити необхідні корективи.\n* Розглянути зміну культури картоплі.\n\nТакож слід звернути увагу на інші фактори, які можуть впливати на зростання картоплі, такі як температура ґрунту та рівень вологості.",
+  "status": "ok",
+  "contract_valid": true,
+  "citations": [
+    "ss_potato_sandy_c003"
+  ],
+  "invalid_citations": [],
+  "retrieved_ids": [
+    "ss_potato_sandy_c000",
+    "ss_potato_sandy_c002",
+    "ss_potato_sandy_c001",
+    "ss_potato_sandy_c004",
+    "ss_potato_sandy_c003"
+  ],
+  "attempts": 1,
+  "model": "llama3.1:8b",
+  "generation_seconds": 75.34,
+  "contract_errors": [],
+  "retrieved_chunks": [
+    {
+      "rank": 1,
+      "chunk_id": "ss_potato_sandy_c000",
+      "title": "Агрономічне досьє: Картопля (Піщаний)",
+      "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+      "score": 0.032522,
+      "dense_rank": 1,
+      "bm25_rank": 2
+    },
+    {
+      "rank": 2,
+      "chunk_id": "ss_potato_sandy_c002",
+      "title": "Агрономічне досьє: Картопля (Піщаний)",
+      "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+      "score": 0.031778,
+      "dense_rank": 5,
+      "bm25_rank": 1
+    },
+    {
+      "rank": 3,
+      "chunk_id": "ss_potato_sandy_c001",
+      "title": "Агрономічне досьє: Картопля (Піщаний)",
+      "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+      "score": 0.031754,
+      "dense_rank": 2,
+      "bm25_rank": 4
+    },
+    {
+      "rank": 4,
+      "chunk_id": "ss_potato_sandy_c004",
+      "title": "Агрономічне досьє: Картопля (Піщаний)",
+      "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+      "score": 0.031746,
+      "dense_rank": 3,
+      "bm25_rank": 3
+    },
+    {
+      "rank": 5,
+      "chunk_id": "ss_potato_sandy_c003",
+      "title": "Агрономічне досьє: Картопля (Піщаний)",
+      "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+      "score": 0.03101,
+      "dense_rank": 4,
+      "bm25_rank": 5
+    }
+  ]
+}

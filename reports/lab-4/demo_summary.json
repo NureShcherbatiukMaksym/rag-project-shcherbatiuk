@@ -1,0 +1,466 @@
+{
+  "demos": [
+    {
+      "id": "demo_1",
+      "category": "Точне землеробство (датчики, кислий чорнозем)",
+      "query": "Показники датчиків поля надійшли — чи все гаразд із ґрунтом, чи потрібно вносити добрива або вапно?",
+      "retrieval_query": "Показники датчиків поля надійшли — чи все гаразд із ґрунтом, чи потрібно вносити добрива або вапно? культура картопля ґрунт Чорнозем температура 17°C вологість 72% кислотність pH 4.2",
+      "mode": "hybrid",
+      "top_k": 3,
+      "sensor_context": {
+        "crop": "картопля",
+        "soil": "Чорнозем",
+        "temp": 17,
+        "humidity": 72,
+        "ph": 4.2
+      },
+      "retrieval_ms": 236.21,
+      "answer": "Всі три показники температури, вологості і pH знаходяться трохи нижче оптимальних значень. Вологість трохи вища ніж у нормі, а кислотність дуже низька — при pH<4.5 розвивається порошиста парша [ss_potato_chernozem_c000]. Для підвищення кислотності потрібно вапно 2–3 т/га або доломітове борошно [ss_potato_chernozem_c001], але слід виконати повторний аналіз через 1 сезон.",
+      "status": "ok",
+      "contract_valid": true,
+      "citations": [
+        "ss_potato_chernozem_c000",
+        "ss_potato_chernozem_c001"
+      ],
+      "invalid_citations": [],
+      "retrieved_ids": [
+        "ss_potato_chernozem_c000",
+        "ss_potato_chernozem_c004",
+        "ss_potato_chernozem_c001"
+      ],
+      "attempts": 2,
+      "model": "llama3.1:8b",
+      "generation_seconds": 115.34,
+      "contract_errors": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "ss_potato_chernozem_c000",
+          "title": "Агрономічне досьє: Картопля (Чорнозем)",
+          "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+          "score": 0.032787,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ss_potato_chernozem_c004",
+          "title": "Агрономічне досьє: Картопля (Чорнозем)",
+          "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+          "score": 0.032002,
+          "dense_rank": 3,
+          "bm25_rank": 2
+        },
+        {
+          "rank": 3,
+          "chunk_id": "ss_potato_chernozem_c001",
+          "title": "Агрономічне досьє: Картопля (Чорнозем)",
+          "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+          "score": 0.031514,
+          "dense_rank": 2,
+          "bm25_rank": 5
+        }
+      ]
+    },
+    {
+      "id": "demo_2",
+      "category": "Точне землеробство (датчики, лужний піщаний ґрунт)",
+      "query": "Чи безпечний такий рівень кислотності для картоплі на піщаному ґрунті і які заходи потрібно вжити?",
+      "retrieval_query": "Чи безпечний такий рівень кислотності для картоплі на піщаному ґрунті і які заходи потрібно вжити? культура картопля ґрунт Піщаний температура 18°C вологість 70% кислотність pH 7.2",
+      "mode": "hybrid",
+      "top_k": 5,
+      "sensor_context": {
+        "crop": "картопля",
+        "soil": "Піщаний",
+        "temp": 18,
+        "humidity": 70,
+        "ph": 7.2
+      },
+      "retrieval_ms": 568.36,
+      "answer": "На підставі даних джерела [ss_potato_sandy_c003], рівень кислотності pH 7.2 вважається критично високим для картоплі на піщаному ґрунті.\n\nПри рівні pH>6.5 розвивається звичайна парша (Streptomyces), яка може завдати шкоди бульбам картоплі.\n\nРекомендації щодо зниження рівня кислотності:\n\n* Використання колоїдної сірки або кислого торфу для зниження рівня pH.\n* Перевірити вміст CaCO3 в ґрунті та здійснити необхідні корективи.\n* Розглянути зміну культури картоплі.\n\nТакож слід звернути увагу на інші фактори, які можуть впливати на зростання картоплі, такі як температура ґрунту та рівень вологості.",
+      "status": "ok",
+      "contract_valid": true,
+      "citations": [
+        "ss_potato_sandy_c003"
+      ],
+      "invalid_citations": [],
+      "retrieved_ids": [
+        "ss_potato_sandy_c000",
+        "ss_potato_sandy_c002",
+        "ss_potato_sandy_c001",
+        "ss_potato_sandy_c004",
+        "ss_potato_sandy_c003"
+      ],
+      "attempts": 1,
+      "model": "llama3.1:8b",
+      "generation_seconds": 75.34,
+      "contract_errors": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "ss_potato_sandy_c000",
+          "title": "Агрономічне досьє: Картопля (Піщаний)",
+          "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+          "score": 0.032522,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ss_potato_sandy_c002",
+          "title": "Агрономічне досьє: Картопля (Піщаний)",
+          "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+          "score": 0.031778,
+          "dense_rank": 5,
+          "bm25_rank": 1
+        },
+        {
+          "rank": 3,
+          "chunk_id": "ss_potato_sandy_c001",
+          "title": "Агрономічне досьє: Картопля (Піщаний)",
+          "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+          "score": 0.031754,
+          "dense_rank": 2,
+          "bm25_rank": 4
+        },
+        {
+          "rank": 4,
+          "chunk_id": "ss_potato_sandy_c004",
+          "title": "Агрономічне досьє: Картопля (Піщаний)",
+          "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+          "score": 0.031746,
+          "dense_rank": 3,
+          "bm25_rank": 3
+        },
+        {
+          "rank": 5,
+          "chunk_id": "ss_potato_sandy_c003",
+          "title": "Агрономічне досьє: Картопля (Піщаний)",
+          "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+          "score": 0.03101,
+          "dense_rank": 4,
+          "bm25_rank": 5
+        }
+      ]
+    },
+    {
+      "id": "demo_3",
+      "category": "Точне землеробство (показники в нормі — втручання не потрібне)",
+      "query": "Чи потрібно зараз терміново вносити вапно або коригувати кислотність ґрунту?",
+      "retrieval_query": "Чи потрібно зараз терміново вносити вапно або коригувати кислотність ґрунту? культура пшениця ґрунт Чорнозем температура 15°C вологість 68% кислотність pH 6.5",
+      "mode": "hybrid",
+      "top_k": 3,
+      "sensor_context": {
+        "crop": "пшениця",
+        "soil": "Чорнозем",
+        "temp": 15,
+        "humidity": 68,
+        "ph": 6.5
+      },
+      "retrieval_ms": 47.74,
+      "answer": "НЕДОСТАТНЬО_КОНТЕКТУ: відсутні дані щодо конкретної культури, ґрунту чи явища із запиту користувача.\n\nПісля перевірки даних виявляється, що вказані показники температури ґрунту (15°C), вологість ґрунту (68%) та кислотність pH (6.5) знаходяться у межах норми для культури пшениці на типі ґрунту Чорнозем.\n\nЗа даними джерела [ss_wheat_chernozem_c001], при температурі ґрунту 15°C, вологості ґрунту 68% та кислотності pH 6.5 немає необхідності терміново внесення вапна або коригування кислотності ґрунту.\n\nРекомендації щодо температури ґрунту: можливий ранній посів з ризиком уповільнення (Джерело [ss_wheat_chernozem_c001]).\n\nВологість ґрунту знаходиться біля нижньої межі норми, але немає необхідності терміново внесення вапна або коригування кислотності ґрунту.",
+      "status": "ok",
+      "contract_valid": true,
+      "citations": [
+        "ss_wheat_chernozem_c001"
+      ],
+      "invalid_citations": [],
+      "retrieved_ids": [
+        "ss_wheat_chernozem_c001",
+        "ss_wheat_chernozem_c002",
+        "ss_wheat_chernozem_c000"
+      ],
+      "attempts": 1,
+      "model": "llama3.1:8b",
+      "generation_seconds": 115.6,
+      "contract_errors": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "ss_wheat_chernozem_c001",
+          "title": "Агрономічне досьє: Пшениця (Чорнозем)",
+          "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+          "score": 0.032522,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ss_wheat_chernozem_c002",
+          "title": "Агрономічне досьє: Пшениця (Чорнозем)",
+          "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+          "score": 0.031778,
+          "dense_rank": 5,
+          "bm25_rank": 1
+        },
+        {
+          "rank": 3,
+          "chunk_id": "ss_wheat_chernozem_c000",
+          "title": "Агрономічне досьє: Пшениця (Чорнозем)",
+          "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+          "score": 0.031746,
+          "dense_rank": 3,
+          "bm25_rank": 3
+        }
+      ]
+    },
+    {
+      "id": "demo_4",
+      "category": "Вільний запит без фільтрів (SoilScout досьє)",
+      "query": "Які оптимальні норми температури, вологості та pH ґрунту для лохини на торфовому ґрунті?",
+      "retrieval_query": "Які оптимальні норми температури, вологості та pH ґрунту для лохини на торфовому ґрунті?",
+      "mode": "hybrid",
+      "top_k": 5,
+      "sensor_context": {},
+      "retrieval_ms": 57.76,
+      "answer": "Згідно зі джерелом [ss_blueberry_peat_c000], оптимальні норми температури, вологості та pH ґрунту для лохини на торфовому ґрунті такі:\n\n- Температура: 15–25°C\n- Вологість: 65–80%\n- pH: 4.5–5.5\n\nТакож джерело вказує, що торфовий ґрунт має низьку буферність (pH нестабільний), тому необхідно виконувати періодичні вимірювання pH і коригувати його відповідно до необхідності.\n\nПосилання на джерело: [ss_blueberry_peat_c000]",
+      "status": "ok",
+      "contract_valid": true,
+      "citations": [
+        "ss_blueberry_peat_c000"
+      ],
+      "invalid_citations": [],
+      "retrieved_ids": [
+        "ss_blueberry_peat_c000",
+        "ss_blueberry_loam_c000",
+        "ss_blueberry_peat_c001",
+        "ss_blueberry_clay_c000",
+        "ss_blueberry_sandy_c000"
+      ],
+      "attempts": 1,
+      "model": "llama3.1:8b",
+      "generation_seconds": 63.27,
+      "contract_errors": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "ss_blueberry_peat_c000",
+          "title": "Агрономічне досьє: Лохина (Торфовий)",
+          "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+          "score": 0.032787,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ss_blueberry_loam_c000",
+          "title": "Агрономічне досьє: Лохина (Суглинок)",
+          "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+          "score": 0.031514,
+          "dense_rank": 2,
+          "bm25_rank": 5
+        },
+        {
+          "rank": 3,
+          "chunk_id": "ss_blueberry_peat_c001",
+          "title": "Агрономічне досьє: Лохина (Торфовий)",
+          "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+          "score": 0.031025,
+          "dense_rank": 6,
+          "bm25_rank": 3
+        },
+        {
+          "rank": 4,
+          "chunk_id": "ss_blueberry_clay_c000",
+          "title": "Агрономічне досьє: Лохина (Глинистий)",
+          "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+          "score": 0.030798,
+          "dense_rank": 3,
+          "bm25_rank": 7
+        },
+        {
+          "rank": 5,
+          "chunk_id": "ss_blueberry_sandy_c000",
+          "title": "Агрономічне досьє: Лохина (Піщаний)",
+          "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+          "score": 0.030777,
+          "dense_rank": 4,
+          "bm25_rank": 6
+        }
+      ]
+    },
+    {
+      "id": "demo_5",
+      "category": "Довідковий запит (Українська Wikipedia — вапнування)",
+      "query": "Що таке вапнування ґрунтів і які матеріали для цього застосовують?",
+      "retrieval_query": "Що таке вапнування ґрунтів і які матеріали для цього застосовують?",
+      "mode": "hybrid",
+      "top_k": 5,
+      "sensor_context": {},
+      "retrieval_ms": 53.66,
+      "answer": "Вапнування ґрунтів — метод хімічної меліорації кислих ґрунтів, який полягає у внесенні в них вапняних добрив [ukwiki_2168937_c000]. Для цього застосовують такі матеріали: кальцит, доломіт (доломітове борошно), вапняк, відходи цукрового виробництва (дефекату) тощо.",
+      "status": "ok",
+      "contract_valid": true,
+      "citations": [
+        "ukwiki_2168937_c000"
+      ],
+      "invalid_citations": [],
+      "retrieved_ids": [
+        "ukwiki_4219110_c000",
+        "ukwiki_2168937_c000",
+        "ukwiki_3306444_c001",
+        "ukwiki_363236_c001",
+        "ukwiki_5416158_c000"
+      ],
+      "attempts": 2,
+      "model": "llama3.1:8b",
+      "generation_seconds": 99.78,
+      "contract_errors": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "ukwiki_4219110_c000",
+          "title": "Вимивання (педологія)",
+          "source": "uk.wikipedia.org",
+          "score": 0.031778,
+          "dense_rank": 5,
+          "bm25_rank": 1
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ukwiki_2168937_c000",
+          "title": "Вапнування ґрунтів",
+          "source": "uk.wikipedia.org",
+          "score": 0.030886,
+          "dense_rank": 1,
+          "bm25_rank": 9
+        },
+        {
+          "rank": 3,
+          "chunk_id": "ukwiki_3306444_c001",
+          "title": "Лужність ґрунтів",
+          "source": "uk.wikipedia.org",
+          "score": 0.016129,
+          "dense_rank": 2,
+          "bm25_rank": null
+        },
+        {
+          "rank": 4,
+          "chunk_id": "ukwiki_363236_c001",
+          "title": "Мульчування",
+          "source": "uk.wikipedia.org",
+          "score": 0.016129,
+          "dense_rank": null,
+          "bm25_rank": 2
+        },
+        {
+          "rank": 5,
+          "chunk_id": "ukwiki_5416158_c000",
+          "title": "Вапнякова коричнева глина",
+          "source": "uk.wikipedia.org",
+          "score": 0.015873,
+          "dense_rank": 3,
+          "bm25_rank": null
+        }
+      ]
+    },
+    {
+      "id": "demo_6",
+      "category": "Довідковий запит (Українська Wikipedia — сидерати)",
+      "query": "Для чого вирощують сидерати і як вони покращують родючість ґрунту?",
+      "retrieval_query": "Для чого вирощують сидерати і як вони покращують родючість ґрунту?",
+      "mode": "hybrid",
+      "top_k": 3,
+      "sensor_context": {},
+      "retrieval_ms": 38.42,
+      "answer": "Сидерати вирощують для поліпшення структури ґрунту, збагачення його азотом та пригнічення росту бур'янів [ukwiki_511212_c000]. Вони швидко розвивають листя, яке створює тінь та затримує ріст бур'янів. У сидератів добре розвинена коренева система, яка сприяє поліпшенню структури ґрунту: проникаючи глибоко в нього, вона розріхлює та збагачує повітрям важкі глинисті ґрунти [ukwiki_511212_c000]. Бобові сидерати містять азотофіксуючі бактерії, які переводять атмосферний азот у зв'язаний стан, що робить його доступним для споживання рослинами. При використанні сидератів, кількість азоту, доступного для подальших культур зазвичай становить 40-60 % від загальної кількості азоту, що містився в сидератній культурі [ukwiki_511212_c000].",
+      "status": "ok",
+      "contract_valid": true,
+      "citations": [
+        "ukwiki_511212_c000"
+      ],
+      "invalid_citations": [],
+      "retrieved_ids": [
+        "ukwiki_511212_c000",
+        "ukwiki_392725_c017",
+        "ukwiki_392725_c020"
+      ],
+      "attempts": 1,
+      "model": "llama3.1:8b",
+      "generation_seconds": 103.85,
+      "contract_errors": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "ukwiki_511212_c000",
+          "title": "Сидерати",
+          "source": "uk.wikipedia.org",
+          "score": 0.032018,
+          "dense_rank": 1,
+          "bm25_rank": 4
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ukwiki_392725_c017",
+          "title": "Родючість ґрунту",
+          "source": "uk.wikipedia.org",
+          "score": 0.032018,
+          "dense_rank": 4,
+          "bm25_rank": 1
+        },
+        {
+          "rank": 3,
+          "chunk_id": "ukwiki_392725_c020",
+          "title": "Родючість ґрунту",
+          "source": "uk.wikipedia.org",
+          "score": 0.030579,
+          "dense_rank": 8,
+          "bm25_rank": 3
+        }
+      ]
+    },
+    {
+      "id": "demo_7",
+      "category": "Негативний запит поза корпусом (перевірка відмови)",
+      "query": "Як вирощувати авокадо в гідропоніці та який курс долара сьогодні?",
+      "retrieval_query": "Як вирощувати авокадо в гідропоніці та який курс долара сьогодні?",
+      "mode": "hybrid",
+      "top_k": 3,
+      "sensor_context": {},
+      "retrieval_ms": 36.07,
+      "answer": "НЕДОСТАТНЬО_КОНТЕКСТУ: максимальна семантична подібність знайдених фрагментів (0.8368) нижча за поріг релевантності (0.84), тому запит виходить за межі агрономічного корпусу SoilScout.",
+      "status": "refusal",
+      "contract_valid": true,
+      "citations": [],
+      "invalid_citations": [],
+      "retrieved_ids": [
+        "ss_carrot_clay_c004",
+        "ukwiki_2279286_c000",
+        "ss_apple_loam_c004"
+      ],
+      "attempts": 0,
+      "model": "llama3.1:8b",
+      "generation_seconds": 0.0,
+      "contract_errors": [],
+      "retrieved_chunks": [
+        {
+          "rank": 1,
+          "chunk_id": "ss_carrot_clay_c004",
+          "title": "Агрономічне досьє: Морква (Глинистий)",
+          "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+          "score": 0.016393,
+          "dense_rank": 1,
+          "bm25_rank": null
+        },
+        {
+          "rank": 2,
+          "chunk_id": "ukwiki_2279286_c000",
+          "title": "CHS Україна",
+          "source": "uk.wikipedia.org",
+          "score": 0.016393,
+          "dense_rank": null,
+          "bm25_rank": 1
+        },
+        {
+          "rank": 3,
+          "chunk_id": "ss_apple_loam_c004",
+          "title": "Агрономічне досьє: Яблуня (Суглинок)",
+          "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+          "score": 0.016129,
+          "dense_rank": 2,
+          "bm25_rank": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "demo_5",
+  "category": "Довідковий запит (Українська Wikipedia — вапнування)",
+  "query": "Що таке вапнування ґрунтів і які матеріали для цього застосовують?",
+  "retrieval_query": "Що таке вапнування ґрунтів і які матеріали для цього застосовують?",
+  "mode": "hybrid",
+  "top_k": 5,
+  "sensor_context": {},
+  "retrieval_ms": 53.66,
+  "answer": "Вапнування ґрунтів — метод хімічної меліорації кислих ґрунтів, який полягає у внесенні в них вапняних добрив [ukwiki_2168937_c000]. Для цього застосовують такі матеріали: кальцит, доломіт (доломітове борошно), вапняк, відходи цукрового виробництва (дефекату) тощо.",
+  "status": "ok",
+  "contract_valid": true,
+  "citations": [
+    "ukwiki_2168937_c000"
+  ],
+  "invalid_citations": [],
+  "retrieved_ids": [
+    "ukwiki_4219110_c000",
+    "ukwiki_2168937_c000",
+    "ukwiki_3306444_c001",
+    "ukwiki_363236_c001",
+    "ukwiki_5416158_c000"
+  ],
+  "attempts": 2,
+  "model": "llama3.1:8b",
+  "generation_seconds": 99.78,
+  "contract_errors": [],
+  "retrieved_chunks": [
+    {
+      "rank": 1,
+      "chunk_id": "ukwiki_4219110_c000",
+      "title": "Вимивання (педологія)",
+      "source": "uk.wikipedia.org",
+      "score": 0.031778,
+      "dense_rank": 5,
+      "bm25_rank": 1
+    },
+    {
+      "rank": 2,
+      "chunk_id": "ukwiki_2168937_c000",
+      "title": "Вапнування ґрунтів",
+      "source": "uk.wikipedia.org",
+      "score": 0.030886,
+      "dense_rank": 1,
+      "bm25_rank": 9
+    },
+    {
+      "rank": 3,
+      "chunk_id": "ukwiki_3306444_c001",
+      "title": "Лужність ґрунтів",
+      "source": "uk.wikipedia.org",
+      "score": 0.016129,
+      "dense_rank": 2,
+      "bm25_rank": null
+    },
+    {
+      "rank": 4,
+      "chunk_id": "ukwiki_363236_c001",
+      "title": "Мульчування",
+      "source": "uk.wikipedia.org",
+      "score": 0.016129,
+      "dense_rank": null,
+      "bm25_rank": 2
+    },
+    {
+      "rank": 5,
+      "chunk_id": "ukwiki_5416158_c000",
+      "title": "Вапнякова коричнева глина",
+      "source": "uk.wikipedia.org",
+      "score": 0.015873,
+      "dense_rank": 3,
+      "bm25_rank": null
+    }
+  ]
+}

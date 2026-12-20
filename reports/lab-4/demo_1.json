@@ -1,0 +1,62 @@
+{
+  "id": "demo_1",
+  "category": "Точне землеробство (датчики, кислий чорнозем)",
+  "query": "Показники датчиків поля надійшли — чи все гаразд із ґрунтом, чи потрібно вносити добрива або вапно?",
+  "retrieval_query": "Показники датчиків поля надійшли — чи все гаразд із ґрунтом, чи потрібно вносити добрива або вапно? культура картопля ґрунт Чорнозем температура 17°C вологість 72% кислотність pH 4.2",
+  "mode": "hybrid",
+  "top_k": 3,
+  "sensor_context": {
+    "crop": "картопля",
+    "soil": "Чорнозем",
+    "temp": 17,
+    "humidity": 72,
+    "ph": 4.2
+  },
+  "retrieval_ms": 236.21,
+  "answer": "Всі три показники температури, вологості і pH знаходяться трохи нижче оптимальних значень. Вологість трохи вища ніж у нормі, а кислотність дуже низька — при pH<4.5 розвивається порошиста парша [ss_potato_chernozem_c000]. Для підвищення кислотності потрібно вапно 2–3 т/га або доломітове борошно [ss_potato_chernozem_c001], але слід виконати повторний аналіз через 1 сезон.",
+  "status": "ok",
+  "contract_valid": true,
+  "citations": [
+    "ss_potato_chernozem_c000",
+    "ss_potato_chernozem_c001"
+  ],
+  "invalid_citations": [],
+  "retrieved_ids": [
+    "ss_potato_chernozem_c000",
+    "ss_potato_chernozem_c004",
+    "ss_potato_chernozem_c001"
+  ],
+  "attempts": 2,
+  "model": "llama3.1:8b",
+  "generation_seconds": 115.34,
+  "contract_errors": [],
+  "retrieved_chunks": [
+    {
+      "rank": 1,
+      "chunk_id": "ss_potato_chernozem_c000",
+      "title": "Агрономічне досьє: Картопля (Чорнозем)",
+      "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+      "score": 0.032787,
+      "dense_rank": 1,
+      "bm25_rank": 1
+    },
+    {
+      "rank": 2,
+      "chunk_id": "ss_potato_chernozem_c004",
+      "title": "Агрономічне досьє: Картопля (Чорнозем)",
+      "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+      "score": 0.032002,
+      "dense_rank": 3,
+      "bm25_rank": 2
+    },
+    {
+      "rank": 3,
+      "chunk_id": "ss_potato_chernozem_c001",
+      "title": "Агрономічне досьє: Картопля (Чорнозем)",
+      "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+      "score": 0.031514,
+      "dense_rank": 2,
+      "bm25_rank": 5
+    }
+  ]
+}

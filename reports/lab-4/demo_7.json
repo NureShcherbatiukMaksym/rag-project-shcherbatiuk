@@ -1,0 +1,53 @@
+{
+  "id": "demo_7",
+  "category": "Негативний запит поза корпусом (перевірка відмови)",
+  "query": "Як вирощувати авокадо в гідропоніці та який курс долара сьогодні?",
+  "retrieval_query": "Як вирощувати авокадо в гідропоніці та який курс долара сьогодні?",
+  "mode": "hybrid",
+  "top_k": 3,
+  "sensor_context": {},
+  "retrieval_ms": 36.07,
+  "answer": "НЕДОСТАТНЬО_КОНТЕКСТУ: максимальна семантична подібність знайдених фрагментів (0.8368) нижча за поріг релевантності (0.84), тому запит виходить за межі агрономічного корпусу SoilScout.",
+  "status": "refusal",
+  "contract_valid": true,
+  "citations": [],
+  "invalid_citations": [],
+  "retrieved_ids": [
+    "ss_carrot_clay_c004",
+    "ukwiki_2279286_c000",
+    "ss_apple_loam_c004"
+  ],
+  "attempts": 0,
+  "model": "llama3.1:8b",
+  "generation_seconds": 0.0,
+  "contract_errors": [],
+  "retrieved_chunks": [
+    {
+      "rank": 1,
+      "chunk_id": "ss_carrot_clay_c004",
+      "title": "Агрономічне досьє: Морква (Глинистий)",
+      "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+      "score": 0.016393,
+      "dense_rank": 1,
+      "bm25_rank": null
+    },
+    {
+      "rank": 2,
+      "chunk_id": "ukwiki_2279286_c000",
+      "title": "CHS Україна",
+      "source": "uk.wikipedia.org",
+      "score": 0.016393,
+      "dense_rank": null,
+      "bm25_rank": 1
+    },
+    {
+      "rank": 3,
+      "chunk_id": "ss_apple_loam_c004",
+      "title": "Агрономічне досьє: Яблуня (Суглинок)",
+      "source": "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)",
+      "score": 0.016129,
+      "dense_rank": 2,
+      "bm25_rank": null
+    }
+  ]
+}

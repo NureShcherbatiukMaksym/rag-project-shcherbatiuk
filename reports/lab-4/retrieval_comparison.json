@@ -1,0 +1,810 @@
+{
+  "init_seconds": 6.84,
+  "corpus_chunks": 2648,
+  "rrf_k": 60,
+  "benchmark_eval_set_22": {
+    "dense": {
+      "mode": "dense",
+      "num_queries": 22,
+      "recall_at_1": 0.5909,
+      "recall_at_5": 0.9091,
+      "recall_at_10": 1.0,
+      "mrr_at_10": 0.7201,
+      "hits_at_1": 13,
+      "hits_at_5": 20,
+      "hits_at_10": 22,
+      "avg_latency_ms": 36.86,
+      "misses_at_5": [
+        {
+          "id": "q02",
+          "query": "Що робити, якщо на чорноземі під пшеницею pH ґрунту критично високий (7.8) і блокується засвоєння заліза та цинку?",
+          "gold": [
+            "ss_wheat_chernozem_c001"
+          ],
+          "top5_returned": [
+            "ss_wheat_chernozem_c004",
+            "ss_wheat_chernozem_c003",
+            "ss_wheat_sandy_c004",
+            "ss_wheat_sandy_c005",
+            "ss_wheat_sandy_loam_c004"
+          ]
+        },
+        {
+          "id": "q06",
+          "query": "Чому при pH вище 6.5 на піщаному ґрунті у картоплі виникає звичайна парша і чим підкислити ґрунт?",
+          "gold": [
+            "ss_potato_sandy_c001"
+          ],
+          "top5_returned": [
+            "ss_potato_sandy_c000",
+            "ss_potato_sandy_loam_c000",
+            "ss_potato_sandy_c004",
+            "ss_potato_sandy_loam_c001",
+            "ss_potato_clay_c003"
+          ]
+        }
+      ]
+    },
+    "bm25": {
+      "mode": "bm25",
+      "num_queries": 22,
+      "recall_at_1": 0.5909,
+      "recall_at_5": 0.9091,
+      "recall_at_10": 0.9091,
+      "mrr_at_10": 0.6811,
+      "hits_at_1": 13,
+      "hits_at_5": 20,
+      "hits_at_10": 20,
+      "avg_latency_ms": 7.27,
+      "misses_at_5": [
+        {
+          "id": "q06",
+          "query": "Чому при pH вище 6.5 на піщаному ґрунті у картоплі виникає звичайна парша і чим підкислити ґрунт?",
+          "gold": [
+            "ss_potato_sandy_c001"
+          ],
+          "top5_returned": [
+            "ss_potato_sandy_c004",
+            "ss_potato_sandy_c000",
+            "ss_potato_sandy_loam_c004",
+            "ss_potato_sandy_c003",
+            "ss_potato_chernozem_c000"
+          ]
+        },
+        {
+          "id": "q22",
+          "query": "У яких кліматичних умовах і на яких породах формується чорнозем?",
+          "gold": [
+            "ukwiki_16227_c000"
+          ],
+          "top5_returned": [
+            "ukwiki_1361289_c002",
+            "ukwiki_632315_c001",
+            "ukwiki_123874_c002",
+            "ukwiki_1478290_c001",
+            "ukwiki_768789_c001"
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "num_queries": 22,
+      "recall_at_1": 0.6364,
+      "recall_at_5": 0.9091,
+      "recall_at_10": 0.9545,
+      "mrr_at_10": 0.7633,
+      "hits_at_1": 14,
+      "hits_at_5": 20,
+      "hits_at_10": 21,
+      "avg_latency_ms": 29.59,
+      "misses_at_5": [
+        {
+          "id": "q06",
+          "query": "Чому при pH вище 6.5 на піщаному ґрунті у картоплі виникає звичайна парша і чим підкислити ґрунт?",
+          "gold": [
+            "ss_potato_sandy_c001"
+          ],
+          "top5_returned": [
+            "ss_potato_sandy_c000",
+            "ss_potato_sandy_c004",
+            "ss_potato_sandy_loam_c000",
+            "ss_potato_sandy_loam_c004",
+            "ss_potato_sandy_c003"
+          ]
+        },
+        {
+          "id": "q22",
+          "query": "У яких кліматичних умовах і на яких породах формується чорнозем?",
+          "gold": [
+            "ukwiki_16227_c000"
+          ],
+          "top5_returned": [
+            "ukwiki_1906293_c000",
+            "ukwiki_632315_c001",
+            "ukwiki_5400937_c000",
+            "ukwiki_5401154_c000",
+            "ukwiki_2623144_c000"
+          ]
+        }
+      ]
+    }
+  },
+  "contrasting_cases": [
+    {
+      "case": "exact_sensor_potato",
+      "description": "Запит із показаннями датчиків (картопля на чорноземі, 17°C, 72%, pH 4.2)",
+      "query": "Картопля на чорноземі, датчики показують 17°C, вологість 72%, pH 4.2 — чи треба вносити вапно?",
+      "crop": null,
+      "soil": null,
+      "modes": {
+        "dense": [
+          {
+            "rank": 1,
+            "chunk_id": "ss_potato_chernozem_c000",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 0.9023,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ss_potato_peat_c000",
+            "title": "Агрономічне досьє: Картопля (Торфовий)",
+            "score": 0.8993,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ss_potato_chernozem_c001",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 0.8958,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ss_potato_clay_c000",
+            "title": "Агрономічне досьє: Картопля (Глинистий)",
+            "score": 0.8955,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ss_grape_chernozem_c004",
+            "title": "Агрономічне досьє: Виноград (Чорнозем)",
+            "score": 0.8952,
+            "dense_rank": null,
+            "bm25_rank": null
+          }
+        ],
+        "bm25": [
+          {
+            "rank": 1,
+            "chunk_id": "ss_potato_chernozem_c000",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 27.6491,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ss_potato_chernozem_c004",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 25.1392,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ss_potato_chernozem_c003",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 24.5777,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ss_potato_clay_c000",
+            "title": "Агрономічне досьє: Картопля (Глинистий)",
+            "score": 24.4362,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ss_potato_loam_c000",
+            "title": "Агрономічне досьє: Картопля (Суглинок)",
+            "score": 24.3782,
+            "dense_rank": null,
+            "bm25_rank": null
+          }
+        ],
+        "hybrid": [
+          {
+            "rank": 1,
+            "chunk_id": "ss_potato_chernozem_c000",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 0.032787,
+            "dense_rank": 1,
+            "bm25_rank": 1
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ss_potato_peat_c000",
+            "title": "Агрономічне досьє: Картопля (Торфовий)",
+            "score": 0.031281,
+            "dense_rank": 2,
+            "bm25_rank": 6
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ss_potato_clay_c000",
+            "title": "Агрономічне досьє: Картопля (Глинистий)",
+            "score": 0.03125,
+            "dense_rank": 4,
+            "bm25_rank": 4
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ss_potato_loam_c000",
+            "title": "Агрономічне досьє: Картопля (Суглинок)",
+            "score": 0.03031,
+            "dense_rank": 7,
+            "bm25_rank": 5
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ss_potato_chernozem_c004",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 0.030214,
+            "dense_rank": 11,
+            "bm25_rank": 2
+          }
+        ]
+      }
+    },
+    {
+      "case": "exact_latin_term",
+      "description": "Точний латинський термін і числовий поріг (Streptomyces, парша картоплі при pH>6.5)",
+      "query": "Streptomyces звичайна парша картоплі при pH 6.5 на піщаному ґрунті",
+      "crop": null,
+      "soil": null,
+      "modes": {
+        "dense": [
+          {
+            "rank": 1,
+            "chunk_id": "ss_potato_sandy_loam_c000",
+            "title": "Агрономічне досьє: Картопля (Супіщаний)",
+            "score": 0.9063,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ss_potato_sandy_c000",
+            "title": "Агрономічне досьє: Картопля (Піщаний)",
+            "score": 0.9062,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ss_potato_sandy_c003",
+            "title": "Агрономічне досьє: Картопля (Піщаний)",
+            "score": 0.9012,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ss_potato_chernozem_c000",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 0.9007,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ss_potato_sandy_c004",
+            "title": "Агрономічне досьє: Картопля (Піщаний)",
+            "score": 0.8998,
+            "dense_rank": null,
+            "bm25_rank": null
+          }
+        ],
+        "bm25": [
+          {
+            "rank": 1,
+            "chunk_id": "ss_potato_sandy_c004",
+            "title": "Агрономічне досьє: Картопля (Піщаний)",
+            "score": 33.3593,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ss_potato_sandy_loam_c004",
+            "title": "Агрономічне досьє: Картопля (Супіщаний)",
+            "score": 32.5631,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ss_potato_sandy_c003",
+            "title": "Агрономічне досьє: Картопля (Піщаний)",
+            "score": 31.813,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ss_potato_sandy_loam_c003",
+            "title": "Агрономічне досьє: Картопля (Супіщаний)",
+            "score": 31.2331,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ss_potato_sandy_c000",
+            "title": "Агрономічне досьє: Картопля (Піщаний)",
+            "score": 31.0709,
+            "dense_rank": null,
+            "bm25_rank": null
+          }
+        ],
+        "hybrid": [
+          {
+            "rank": 1,
+            "chunk_id": "ss_potato_sandy_c004",
+            "title": "Агрономічне досьє: Картопля (Піщаний)",
+            "score": 0.031778,
+            "dense_rank": 5,
+            "bm25_rank": 1
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ss_potato_sandy_c003",
+            "title": "Агрономічне досьє: Картопля (Піщаний)",
+            "score": 0.031746,
+            "dense_rank": 3,
+            "bm25_rank": 3
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ss_potato_sandy_c000",
+            "title": "Агрономічне досьє: Картопля (Піщаний)",
+            "score": 0.031514,
+            "dense_rank": 2,
+            "bm25_rank": 5
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ss_potato_sandy_loam_c003",
+            "title": "Агрономічне досьє: Картопля (Супіщаний)",
+            "score": 0.030777,
+            "dense_rank": 6,
+            "bm25_rank": 4
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ss_potato_sandy_loam_c004",
+            "title": "Агрономічне досьє: Картопля (Супіщаний)",
+            "score": 0.030622,
+            "dense_rank": 9,
+            "bm25_rank": 2
+          }
+        ]
+      }
+    },
+    {
+      "case": "numeric_ph_wheat_q02",
+      "description": "Точний числовий сценарій pH 7.8 для пшениці на чорноземі (промах Dense у ЛР №3)",
+      "query": "Що робити, якщо для пшениці на чорноземі кислотність pH критично висока 7.8, а температура і вологість в нормі?",
+      "crop": null,
+      "soil": null,
+      "modes": {
+        "dense": [
+          {
+            "rank": 1,
+            "chunk_id": "ss_wheat_sandy_c000",
+            "title": "Агрономічне досьє: Пшениця (Піщаний)",
+            "score": 0.9169,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ss_wheat_chernozem_c000",
+            "title": "Агрономічне досьє: Пшениця (Чорнозем)",
+            "score": 0.9158,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ss_wheat_chernozem_c004",
+            "title": "Агрономічне досьє: Пшениця (Чорнозем)",
+            "score": 0.9151,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ss_wheat_sandy_loam_c000",
+            "title": "Агрономічне досьє: Пшениця (Супіщаний)",
+            "score": 0.9144,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ss_wheat_chernozem_c001",
+            "title": "Агрономічне досьє: Пшениця (Чорнозем)",
+            "score": 0.9136,
+            "dense_rank": null,
+            "bm25_rank": null
+          }
+        ],
+        "bm25": [
+          {
+            "rank": 1,
+            "chunk_id": "ss_wheat_chernozem_c004",
+            "title": "Агрономічне досьє: Пшениця (Чорнозем)",
+            "score": 24.349,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ss_wheat_chernozem_c000",
+            "title": "Агрономічне досьє: Пшениця (Чорнозем)",
+            "score": 23.7175,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ss_wheat_chernozem_c002",
+            "title": "Агрономічне досьє: Пшениця (Чорнозем)",
+            "score": 23.6179,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ss_wheat_chernozem_c001",
+            "title": "Агрономічне досьє: Пшениця (Чорнозем)",
+            "score": 23.2873,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ss_wheat_chernozem_c003",
+            "title": "Агрономічне досьє: Пшениця (Чорнозем)",
+            "score": 21.8635,
+            "dense_rank": null,
+            "bm25_rank": null
+          }
+        ],
+        "hybrid": [
+          {
+            "rank": 1,
+            "chunk_id": "ss_wheat_chernozem_c004",
+            "title": "Агрономічне досьє: Пшениця (Чорнозем)",
+            "score": 0.032266,
+            "dense_rank": 3,
+            "bm25_rank": 1
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ss_wheat_chernozem_c000",
+            "title": "Агрономічне досьє: Пшениця (Чорнозем)",
+            "score": 0.032258,
+            "dense_rank": 2,
+            "bm25_rank": 2
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ss_wheat_chernozem_c001",
+            "title": "Агрономічне досьє: Пшениця (Чорнозем)",
+            "score": 0.03101,
+            "dense_rank": 5,
+            "bm25_rank": 4
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ss_wheat_chernozem_c003",
+            "title": "Агрономічне досьє: Пшениця (Чорнозем)",
+            "score": 0.03009,
+            "dense_rank": 8,
+            "bm25_rank": 5
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ss_wheat_peat_c004",
+            "title": "Агрономічне досьє: Пшениця (Торфовий)",
+            "score": 0.029418,
+            "dense_rank": 7,
+            "bm25_rank": 9
+          }
+        ]
+      }
+    },
+    {
+      "case": "paraphrased_semantic",
+      "description": "Перефразований семантичний запит без прямого слова «вапнування»",
+      "query": "Як знизити надмірну кислотність ґрунту на полі та нейтралізувати закислення?",
+      "crop": null,
+      "soil": null,
+      "modes": {
+        "dense": [
+          {
+            "rank": 1,
+            "chunk_id": "ss_rapeseed_clay_c003",
+            "title": "Агрономічне досьє: Ріпак (Глинистий)",
+            "score": 0.865,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ukwiki_220081_c004",
+            "title": "Іригація",
+            "score": 0.8582,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ss_tobacco_clay_c004",
+            "title": "Агрономічне досьє: Тютюн (Глинистий)",
+            "score": 0.8578,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ukwiki_955003_c002",
+            "title": "Реакція ґрунтового розчину",
+            "score": 0.8578,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ss_rapeseed_peat_c003",
+            "title": "Агрономічне досьє: Ріпак (Торфовий)",
+            "score": 0.8576,
+            "dense_rank": null,
+            "bm25_rank": null
+          }
+        ],
+        "bm25": [
+          {
+            "rank": 1,
+            "chunk_id": "ukwiki_955003_c000",
+            "title": "Реакція ґрунтового розчину",
+            "score": 14.8946,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ukwiki_955003_c002",
+            "title": "Реакція ґрунтового розчину",
+            "score": 14.2974,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ukwiki_5407041_c000",
+            "title": "Меліоровані ландшафти",
+            "score": 13.7472,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ukwiki_955003_c001",
+            "title": "Реакція ґрунтового розчину",
+            "score": 13.4614,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ukwiki_392725_c024",
+            "title": "Родючість ґрунту",
+            "score": 12.7675,
+            "dense_rank": null,
+            "bm25_rank": null
+          }
+        ],
+        "hybrid": [
+          {
+            "rank": 1,
+            "chunk_id": "ukwiki_955003_c002",
+            "title": "Реакція ґрунтового розчину",
+            "score": 0.031754,
+            "dense_rank": 4,
+            "bm25_rank": 2
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ss_rapeseed_clay_c003",
+            "title": "Агрономічне досьє: Ріпак (Глинистий)",
+            "score": 0.016393,
+            "dense_rank": 1,
+            "bm25_rank": null
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ukwiki_955003_c000",
+            "title": "Реакція ґрунтового розчину",
+            "score": 0.016393,
+            "dense_rank": null,
+            "bm25_rank": 1
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ukwiki_220081_c004",
+            "title": "Іригація",
+            "score": 0.016129,
+            "dense_rank": 2,
+            "bm25_rank": null
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ss_tobacco_clay_c004",
+            "title": "Агрономічне досьє: Тютюн (Глинистий)",
+            "score": 0.015873,
+            "dense_rank": 3,
+            "bm25_rank": null
+          }
+        ]
+      }
+    },
+    {
+      "case": "filtered_precision_ag",
+      "description": "Точне землеробство з метаданими (--crop картопля --soil Чорнозем)",
+      "query": "Датчики показують температуру 17°C, вологість 72%, кислотність pH 4.2 — які добрива внести?",
+      "crop": "картопля",
+      "soil": "Чорнозем",
+      "modes": {
+        "dense": [
+          {
+            "rank": 1,
+            "chunk_id": "ss_potato_chernozem_c000",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 0.8906,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ss_potato_chernozem_c001",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 0.8879,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ss_potato_chernozem_c002",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 0.884,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ss_potato_chernozem_c004",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 0.8826,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ss_potato_chernozem_c003",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 0.8813,
+            "dense_rank": null,
+            "bm25_rank": null
+          }
+        ],
+        "bm25": [
+          {
+            "rank": 1,
+            "chunk_id": "ss_potato_chernozem_c000",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 21.3794,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ss_potato_chernozem_c003",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 19.248,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ss_potato_chernozem_c004",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 18.3674,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ss_potato_chernozem_c002",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 16.0157,
+            "dense_rank": null,
+            "bm25_rank": null
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ss_potato_chernozem_c001",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 15.165,
+            "dense_rank": null,
+            "bm25_rank": null
+          }
+        ],
+        "hybrid": [
+          {
+            "rank": 1,
+            "chunk_id": "ss_potato_chernozem_c000",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 0.032787,
+            "dense_rank": 1,
+            "bm25_rank": 1
+          },
+          {
+            "rank": 2,
+            "chunk_id": "ss_potato_chernozem_c001",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 0.031514,
+            "dense_rank": 2,
+            "bm25_rank": 5
+          },
+          {
+            "rank": 3,
+            "chunk_id": "ss_potato_chernozem_c003",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 0.031514,
+            "dense_rank": 5,
+            "bm25_rank": 2
+          },
+          {
+            "rank": 4,
+            "chunk_id": "ss_potato_chernozem_c002",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 0.031498,
+            "dense_rank": 3,
+            "bm25_rank": 4
+          },
+          {
+            "rank": 5,
+            "chunk_id": "ss_potato_chernozem_c004",
+            "title": "Агрономічне досьє: Картопля (Чорнозем)",
+            "score": 0.031498,
+            "dense_rank": 4,
+            "bm25_rank": 3
+          }
+        ]
+      }
+    }
+  ]
+}
