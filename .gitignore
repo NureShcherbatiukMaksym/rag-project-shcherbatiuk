@@ -16,8 +16,10 @@ __pycache__/
 # Local data & vector stores (large artifacts >100 MB excluded from Git)
 chroma_db/
 data/raw/*.json
+data/raw/*.jsonl
 data/raw/*.csv
 data/raw/*.xml
+data/processed/cleaned_documents.jsonl
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 
@@ -25,3 +27,6 @@ data/raw/*.xml
 *.log
 .env
 tmp/
+~$*.docx
+~$*.xlsx
+~$*.pptx

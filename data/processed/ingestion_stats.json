@@ -1,0 +1,201 @@
+{
+  "cleaning": {
+    "raw_doc_count": 1019,
+    "cleaned_doc_count": 1018,
+    "filtered_short_count": 1,
+    "filtered_duplicate_count": 0,
+    "raw_total_chars": 6238110,
+    "cleaned_total_chars": 4422861,
+    "cleaned_total_words": 585212,
+    "html_reduction_pct": 29.1,
+    "by_source_raw": {
+      "uk.wikipedia.org": 911,
+      "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)": 108
+    },
+    "by_source_cleaned": {
+      "uk.wikipedia.org": 910,
+      "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)": 108
+    }
+  },
+  "chunking": {
+    "strategy": "fixed_word_window",
+    "chunk_size_words": 300,
+    "overlap_ratio": 0.15,
+    "overlap_words": 45,
+    "total_chunks": 2648,
+    "chunks_by_source": {
+      "uk.wikipedia.org": 2107,
+      "SoilScout Agronomic Dossiers (Kaggle/Mendeley open datasets)": 541
+    },
+    "avg_chunk_words": 250.4,
+    "median_chunk_words": 300.0,
+    "min_chunk_words": 16,
+    "max_chunk_words": 309,
+    "avg_chunk_chars": 1894.0,
+    "jsonl_size_mb": 9.85
+  },
+  "top_20_content_words": [
+    [
+      "температура",
+      5805
+    ],
+    [
+      "вологість",
+      5785
+    ],
+    [
+      "ґрунту",
+      4596
+    ],
+    [
+      "нормі",
+      3353
+    ],
+    [
+      "критично",
+      2810
+    ],
+    [
+      "полив",
+      2432
+    ],
+    [
+      "стану",
+      2325
+    ],
+    [
+      "кислотність",
+      2299
+    ],
+    [
+      "оцінка",
+      2296
+    ],
+    [
+      "сценарій",
+      2268
+    ],
+    [
+      "рекомендація",
+      2268
+    ],
+    [
+      "днів",
+      1714
+    ],
+    [
+      "рослин",
+      1424
+    ],
+    [
+      "заходів",
+      1319
+    ],
+    [
+      "плановий",
+      1296
+    ],
+    [
+      "опадів",
+      1267
+    ],
+    [
+      "потрібно",
+      1239
+    ],
+    [
+      "відсутності",
+      1218
+    ],
+    [
+      "додаткових",
+      1198
+    ],
+    [
+      "ґрунтів",
+      1015
+    ]
+  ],
+  "top_20_raw_words": [
+    [
+      "в",
+      12192
+    ],
+    [
+      "і",
+      8897
+    ],
+    [
+      "на",
+      7788
+    ],
+    [
+      "у",
+      7696
+    ],
+    [
+      "та",
+      7417
+    ],
+    [
+      "ph",
+      6620
+    ],
+    [
+      "з",
+      6537
+    ],
+    [
+      "температура",
+      5805
+    ],
+    [
+      "вологість",
+      5785
+    ],
+    [
+      "ґрунту",
+      4596
+    ],
+    [
+      "при",
+      4586
+    ],
+    [
+      "до",
+      4270
+    ],
+    [
+      "для",
+      4204
+    ],
+    [
+      "або",
+      3621
+    ],
+    [
+      "c",
+      3469
+    ],
+    [
+      "нормі",
+      3353
+    ],
+    [
+      "не",
+      3178
+    ],
+    [
+      "5",
+      3031
+    ],
+    [
+      "критично",
+      2810
+    ],
+    [
+      "що",
+      2781
+    ]
+  ]
+}

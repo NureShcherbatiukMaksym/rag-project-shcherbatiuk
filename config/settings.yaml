@@ -1,19 +1,42 @@
 # Конфігурація RAG-системи SoilScout Agronomic Assistant
 project:
   name: "SoilScout Agronomic RAG Engine"
-  version: "0.1.0"
+  version: "0.2.0"
   language: "uk"
 
 corpus:
   sources:
     - name: "Ukrainian Wikipedia (Agriculture, Soil Science, Crops, Fertilizers)"
+      url: "https://uk.wikipedia.org/w/api.php"
       license: "CC BY-SA 4.0"
       target_docs: 900
     - name: "SoilScout Structured Agronomic Dossiers (derived from Kaggle/Mendeley open datasets)"
+      url: "https://data.mendeley.com/datasets/8v757rr4st/1"
       license: "CC BY 4.0"
       target_docs: 108
+  wikipedia_categories:
+    - "Категорія:Ґрунтознавство"
+    - "Категорія:Ґрунти"
+    - "Категорія:Агрономія"
+    - "Категорія:Добрива"
+    - "Категорія:Землеробство"
+    - "Категорія:Рослинництво"
+    - "Категорія:Сільськогосподарські культури"
+    - "Категорія:Зернові культури"
+    - "Категорія:Овочеві культури"
+    - "Категорія:Меліорація"
+    - "Категорія:Зрошення"
+    - "Категорія:Агрохімія"
+  wikipedia_max_subcat_depth: 1
+  wikipedia_target_docs: 900
+  soilscout_csv_path: "D:/Program Files/WebstormProjects/soil_scout/api/knowledge/agronomic_knowledge_base_v3.csv"
   raw_dir: "data/raw"
+  raw_documents_path: "data/raw/raw_documents.jsonl"
+  cleaned_documents_path: "data/processed/cleaned_documents.jsonl"
   processed_chunks_path: "data/processed/chunks.jsonl"
+  stats_path: "data/processed/ingestion_stats.json"
+  sample_10_path: "data/processed/sample_10_docs.json"
+  random_seed: 42
 
 cleaning:
   encoding: "utf-8"
